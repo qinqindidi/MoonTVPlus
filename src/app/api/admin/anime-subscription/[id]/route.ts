@@ -14,10 +14,8 @@ export const runtime = 'nodejs';
  * PUT /api/admin/anime-subscription/[id]
  * 更新订阅
  */
-export async function PUT(
-  req: NextRequest,
-  { params }: { params: { id: string } }
-) {
+export async function PUT(req: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   try {
     // 权限检查
     const authInfo = getAuthInfoFromCookie(req);
@@ -159,10 +157,8 @@ export async function PUT(
  * DELETE /api/admin/anime-subscription/[id]
  * 删除订阅
  */
-export async function DELETE(
-  req: NextRequest,
-  { params }: { params: { id: string } }
-) {
+export async function DELETE(req: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   try {
     // 权限检查
     const authInfo = getAuthInfoFromCookie(req);

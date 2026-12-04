@@ -19,10 +19,8 @@ export const runtime = 'nodejs';
  *
  * 权限验证：TVBox Token（路径参数） 或 用户登录（满足其一即可）
  */
-export async function GET(
-  request: NextRequest,
-  { params }: { params: { token: string } }
-) {
+export async function GET(request: NextRequest, props: { params: Promise<{ token: string }> }) {
+  const params = await props.params;
   try {
     const { searchParams } = new URL(request.url);
 

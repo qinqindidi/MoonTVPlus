@@ -198,7 +198,7 @@ export async function saveIndexedDBVideoSegment(input: {
   const blob =
     input.data instanceof Blob
       ? input.data
-      : new Blob([input.data], { type: input.mimeType || 'video/MP2T' });
+      : new Blob([input.data as BlobPart], { type: input.mimeType || 'video/MP2T' });
 
   const record: IndexedDBVideoSegmentRecord = {
     id: makeSegmentId(input.cacheKey, input.index),
@@ -231,7 +231,7 @@ export async function saveIndexedDBVideoAsset(input: {
   const blob =
     input.data instanceof Blob
       ? input.data
-      : new Blob([input.data], {
+      : new Blob([input.data as BlobPart], {
           type: input.mimeType || 'application/octet-stream',
         });
 

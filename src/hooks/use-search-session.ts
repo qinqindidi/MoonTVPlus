@@ -2,7 +2,7 @@ import { useCallback, useRef } from 'react';
 
 /** Opaque IDs follow chat history, never the user's title or identity. */
 export function useSearchSession(storageKey: string) {
-  const current = useRef<{ key: string; id: string }>();
+  const current = useRef<{ key: string; id: string } | undefined>(undefined);
   const getSessionId = useCallback(() => {
     if (current.current?.key === storageKey) return current.current.id;
     let saved: string | null = null;

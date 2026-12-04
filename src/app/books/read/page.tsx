@@ -653,7 +653,7 @@ async function downloadBookWithProgress(
     }
   }
 
-  return new Blob(chunks, {
+  return new Blob(chunks as BlobPart[], {
     type: response.headers.get('content-type') || 'application/epub+zip',
   });
 }

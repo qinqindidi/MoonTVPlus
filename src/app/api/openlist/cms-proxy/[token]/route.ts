@@ -28,10 +28,8 @@ export const runtime = 'nodejs';
  * 将 OpenList 私人影库转换为 TVBox 兼容的 CMS API 格式
  * 路径格式：/api/openlist/cms-proxy/{token}?ac=videolist&...
  */
-export async function GET(
-  request: NextRequest,
-  { params }: { params: { token: string } }
-) {
+export async function GET(request: NextRequest, props: { params: Promise<{ token: string }> }) {
+  const params = await props.params;
   const { searchParams } = new URL(request.url);
   const ac = searchParams.get('ac');
   const wd = searchParams.get('wd'); // 搜索关键词

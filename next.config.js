@@ -36,14 +36,7 @@ const createNextConfig = (phase) => {
   const nextConfig = {
   // Cloudflare Pages 不支持 standalone，使用默认输出
   output: isEdgeBuild ? undefined : 'standalone',
-  eslint: {
-    dirs: ['src'],
-    // 在生产构建时忽略 ESLint 错误
-    ignoreDuringBuilds: true,
-  },
-
   reactStrictMode: false,
-  swcMinify: true,
   ...(lowMemory ? {
     onDemandEntries: { maxInactiveAge: 30_000, pagesBufferLength: 1 },
   } : {}),
@@ -64,17 +57,8 @@ const createNextConfig = (phase) => {
   experimental: {
     // Next.js 14 的 Android 原生 SWC 已停止发布，Termux 使用 WASM 编译器。
     ...(process.platform === 'android' ? { useWasmBinary: true } : {}),
-    instrumentationHook: process.env.NODE_ENV === 'production' && !isEdgeBuild,
     optimizePackageImports: optimizedPackageImports,
     webpackBuildWorker: !isEdgeBuild,
-    // Next 14.2 仍可能读取此字段；与 serverExternalPackages 保持一致
-    serverComponentsExternalPackages: [
-      '@libsql/client',
-      '@libsql/hrana-client',
-      '@libsql/isomorphic-ws',
-      '@libsql/isomorphic-fetch',
-      'libsql',
-    ],
   },
 
   // Uncoment to add domain whitelist

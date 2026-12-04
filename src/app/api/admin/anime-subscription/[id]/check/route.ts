@@ -12,10 +12,8 @@ export const runtime = 'nodejs';
  * POST /api/admin/anime-subscription/[id]/check
  * 手动触发检查单个订阅
  */
-export async function POST(
-  req: NextRequest,
-  { params }: { params: { id: string } }
-) {
+export async function POST(req: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   try {
     // 权限检查
     const authInfo = getAuthInfoFromCookie(req);
