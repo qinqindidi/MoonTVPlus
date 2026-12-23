@@ -51,6 +51,10 @@ const intervalId = setInterval(() => {
     }
   });
 
+  req.on('error', () => {
+    // Server not listening yet; keep polling.
+  });
+
   req.setTimeout(2000, () => {
     req.destroy();
   });
